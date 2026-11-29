@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Compendium of Lost Terms & Concepts</title>
+  <style>
+    /* CSS Reset & Dark Academia / Foggy Mountain Aesthetic */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b0f12;
+      color: #c4cdc1;
+      font-family: 'Georgia', 'Garamond', 'Times New Roman', serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Custom Image Background Scene */
+    .forest-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background-image: linear-gradient(rgba(8, 12, 14, 0.75), rgba(8, 12, 14, 0.85)), url('https://lh3.googleusercontent.com/d/1pPbN2DCZWlp8DIEMm4XpjuPkjwYJ7-Xd');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: scroll; /* Moves naturally as the user scrolls */
+    }
+
+    /* Drifting Fog Layers */
+    .fog-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      opacity: 0.15;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(196, 205, 193, 0.4) 0%, rgba(11, 15, 18, 0) 70%);
+      animation: driftFog 60s infinite linear;
+    }
+
+    .fog-layer-2 {
+      top: 20%;
+      opacity: 0.1;
+      animation: driftFog 90s infinite linear reverse;
+    }
+
+    @keyframes driftFog {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Styling */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      border-bottom: 1px solid rgba(196, 205, 193, 0.15);
+      padding-bottom: 30px;
+    }
+
+    .header-title {
+      font-size: 2.5rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e2e8e0;
+      text-shadow: 0 0 15px rgba(226, 232, 224, 0.2);
+      margin-bottom: 10px;
+      font-weight: 300;
+    }
+
+    .header-subtitle {
+      font-style: italic;
+      color: #829288;
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    .controls-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 25px;
+      gap: 15px;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      flex: 1;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 20px;
+      background: rgba(15, 22, 26, 0.7);
+      border: 1px solid rgba(196, 205, 193, 0.2);
+      border-radius: 4px;
+      color: #e2e8e0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+    }
+
+    .search-input:focus {
+      border-color: #829288;
+      box-shadow: 0 0 10px rgba(130, 146, 136, 0.2);
+      background: rgba(15, 22, 26, 0.9);
+    }
+
+    /* Ambient Audio Button */
+    .ambient-btn {
+      background: rgba(15, 22, 26, 0.7);
+      border: 1px solid rgba(196, 205, 193, 0.2);
+      color: #829288;
+      padding: 12px 18px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(5px);
+    }
+
+    .ambient-btn:hover, .ambient-btn.active {
+      border-color: #c4cdc1;
+      color: #e2e8e0;
+      background: rgba(25, 36, 43, 0.8);
+    }
+
+    /* Concepts Grid */
+    .concepts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .concept-card {
+      background: rgba(13, 19, 23, 0.75);
+      border: 1px solid rgba(196, 205, 193, 0.15);
+      border-radius: 6px;
+      padding: 30px;
+      position: relative;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .concept-card:hover {
+      border-color: rgba(196, 205, 193, 0.35);
+      transform: translateY(-2px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 15px;
+      border-bottom: 1px dashed rgba(196, 205, 193, 0.1);
+      padding-bottom: 12px;
+    }
+
+    .term-title {
+      font-size: 1.6rem;
+      color: #e2e8e0;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    .phonetic-speech {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .term-phonetic {
+      font-style: italic;
+      color: #6b7a71;
+      font-size: 0.95rem;
+    }
+
+    .audio-play-btn {
+      background: none;
+      border: none;
+      color: #6b7a71;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: color 0.2s ease;
+      padding: 2px;
+    }
+
+    .audio-play-btn:hover {
+      color: #c4cdc1;
+    }
+
+    .definition-block {
+      margin-bottom: 20px;
+    }
+
+    .part-of-speech {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: #829288;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .definition-text {
+      color: #b0bbb5;
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .lore-notes {
+      margin-top: 15px;
+      padding: 15px 20px;
+      background: rgba(8, 12, 14, 0.6);
+      border-left: 2px solid #526359;
+      font-size: 0.92rem;
+      color: #92a197;
+      font-style: italic;
+    }
+
+    .lore-label {
+      font-style: normal;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #6b7a71;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Source and Related Sections */
+    .source-block {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #728277;
+      font-style: italic;
+    }
+
+    .related-block {
+      margin-top: 15px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(196, 205, 193, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .related-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #6b7a71;
+      margin-right: 5px;
+    }
+
+    .related-tag {
+      background: rgba(196, 205, 193, 0.06);
+      border: 1px solid rgba(196, 205, 193, 0.15);
+      padding: 3px 10px;
+      border-radius: 3px;
+      font-size: 0.8rem;
+      color: #a3b3a7;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #6b7a71;
+      font-style: italic;
+      font-size: 1.1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(196, 205, 193, 0.1);
+      color: #526359;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .header-title { font-size: 1.8rem; }
+      .controls-bar { flex-direction: column; }
+      .concept-card { padding: 20px; }
+      .card-header { flex-direction: column; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Visual Scene with Custom Image & Fog -->
+  <div class="forest-background">
+    <div class="fog-layer"></div>
+    <div class="fog-layer fog-layer-2"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <h1 class="header-title">The Compendium</h1>
+      <p class="header-subtitle">A collection of obscure concepts, arcane terminology, and lost lore</p>
+      
+      <div class="controls-bar">
+        <div class="search-wrapper">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search the compendium..." autocomplete="off">
+        </div>
+        <button id="ambientBtn" class="ambient-btn">
+          <span>🌲</span> <span id="ambientStatus">Forest Soundscape</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <div id="conceptsContainer" class="concepts-list">
+        <!-- Concepts dynamically rendered here -->
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; The Compendium &bull; Designed for embeddable environments</p>
+    </footer>
+  </div>
+
+  <script>
+    // INITIAL EMBEDDED DATA COMPENDIUM
+    const INITIAL_CONCEPTS = [
+      {
+        id: '1',
+        term: 'System of Conceptual Transfer',
+        definition: 'According to Simpson: a system of conceptual transfer is a feature of cognitive stylistics that allows a writer to transfer (or "map") one mental schema onto another.',
+        lore: 'There are two systems of conceptual transfer: Metaphor and Metonymy',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor', 'Metonymy', 'Cognitive Stylistics']
+      },
+      {
+        id: '2',
+        term: 'Source Domain',
+        definition: 'A source domain is one of two conceptual domains used in *metaphors*. This domain refers to the concept a writer draws upon in order to create the desired metaphor.',
+        lore: 'Metaphor: She really blew her lid || Target Domain: the concept of anger || Source Domain: Anger is a heated fluid in a container.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor', 'Target Domain', 'Source Domain', 'System of Conceptual Transfer']
+      },
+      {
+        id: '3',
+        term: 'Target Domain',
+        definition: 'A target domain is one of two conceptual domains used in *metaphors*. This domain refers to the topic or concept that the writer is trying to describe.',
+        lore: 'Metaphor: She really blew her lid || Target Domain: the concept of anger || Source Domain: Anger is a heated fluid in a container.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor', 'Target Domain', 'Source Domain', 'System of Conceptual Transfer']
+      },
+      {
+        id: '4',
+        term: 'Metaphor',
+        definition: 'The process of mapping between two conceptual domains. These domains include a *Target Domain* and a *Source Domain*',
+        lore: 'Metaphor is one of two tools used within systems of conceptual transfer, which in turn is a feature of cognitive stylistics.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Cognitive Stylistics', 'Target Domain', 'Source Domain', 'System of Conceptual Transfer']
+      },
+      {
+        id: '5',
+        term: 'Metonymy',
+        definition: 'The process of mapping between concepts that are already related in some manner. Compared to a metaphor, metonymies do not maintain a separation between tranferred ideas/domains.See *Simile* for more information on the distinction between these two concepts.',
+        lore: 'Metonymy often refers to the transfer of meaning between one of the following: the *part and the whole*; *a location and associated characteristic*; or *the producer and what it produces*  ',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor', 'Simile']
+      },
+      {
+        id: '6',
+        term: 'Simile',
+        definition: 'The process of making explicit connections between two concepts through the use of a *like* format.',
+        lore: 'Turning an expression into a simile is a good way to determine if the expression is a metaphor or a metonymy; because similes pull attention to the conceptual space between concepts and because metonymies do not have this conceptual space, if we turn an expression into a simile and discover that the simile works, we know the expression was a metaphor.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor','Metonymy']
+      },
+      {
+        id: '7',
+        term: 'Carticature, Metonymic Distortion, and Metonymy',
+        definition: 'As stated by Simpson, the concept of metonymy plays an important role to carticature primarily because carticature is a form of *metonymic distortion*.',
+        lore: 'caricature is considered a form of metonymic distortion because it involves the distortion of appearance in an exaggerated manner so that the exaggeration functions as a symbolic representation of the overarching person or thing being portrayed. Simpson uses the example of former British Prime Minister Margaret Thatcher being portrayed as having a pointed nose and *bouffant* hair.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Metaphor','Metonymy', 'Carticature', 'Metonymic Distortion']
+      },
+      {
+        id: '8',
+        term: 'Transitivity ',
+        definition: 'Transitivity is a type of gramatical facility that is used for capturing experinece. More specifically, it refers to the way meaning is encoded in a clause and the way different types of prose are represented in language.',
+        lore: 'Transitivity involves three elements: the start of the process (i.e., the *verb phrase*), the participant, and the circumstance. Simpson also discusses six specific processes relating to human experience. These processes are used to discuss Transitivity in greater detail.',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Six Processes of Human Experience']
+      },
+      {
+        id: '9',
+        term: 'Direct Discourse (DS/DT)',
+        definition: ' .',
+        lore: 'Can occur as speech (i.e. Direct Speech) or thought (i.e. Direct Thought).',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Indirect Discourse, Free Indirect Discourse, Narration, Direct Speech, Direct Thought']
+      },
+
+      {
+        id: '10',
+        term: 'Indirect Discourse (IS/IT)',
+        definition: ' Reports Content through a "construction" such as "he said" or "she said".',
+        lore: 'Can occur as speech (i.e. Indirect Speech) or thought (i.e. Indirect Thought).',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Direct Discourse, Free Indirect Discourse, Narration, indirect Speech, Indirect Thought']
+      },
+
+      {
+        id: '11',
+        term: 'Free Indirect Discourse (FIS/FIT)',
+        definition: 'Refers the grammatical framework of the narrator in combination with the expressive voice of the character WITHOUT a reporting clause  .',
+        lore: 'Can occur as speech (i.e. Free Indirect Speech) or thought (i.e. Free Indirect Thought).',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Direct Discourse, Free Indirect Discourse, Narration, indirect Speech, Indirect Thought']
+      },
+            {
+        id: '12',
+        term: 'Reporting Clause',
+        definition: 'This is the part of the sentence which reports who is speaking.',
+        lore: 'The reporting clause consists of the subject (i.e. noun or pronoun) and the reporting verb (i.e. "he said" or "she said" )',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Direct Discourse, Free Indirect Discourse, Narration, indirect Speech, Indirect Thought']
+      },
+      {
+        id: '13',
+        term: 'Homodiegetic Narration',
+        definition: ' a type of first person narration that occurs within the diegesis. This type of narration must be first person.',
+        lore: 'This type of first person narrative is limited by the experiences of the narrator--the audience only knows what the narrator knows. One example is Nick Carraway from the Great Gatsby',
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Narration, Diegesis']
+      },
+      {
+        id: '14',
+        term: 'Diegesis',
+        definition: 'A word which refers to the story itself. this includes the contents within the story such as plot and characters.',
+        
+        Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+        related: ['Narration, Homodigetic Narration']
+      }
+
+      //  {
+      //   id: '15',
+      //   term: 'Heterodiegetic',
+      //   definition: 'A word which refers to the story itself. this includes the contents within the story such as plot and characters.',
+        
+      //   Source: 'Definitions and examples were taken from Stylistics (Simpson, 2004)',
+      //   related: ['Narration, Homodigetic Narration']
+      // },
+    ];
+
+    // Master dataset array
+    let concepts = [...INITIAL_CONCEPTS];
+
+    // DOM Elements
+    const conceptsContainer = document.getElementById('conceptsContainer');
+    const searchInput = document.getElementById('searchInput');
+    const ambientBtn = document.getElementById('ambientBtn');
+    const ambientStatus = document.getElementById('ambientStatus');
+
+    // Render Function
+    function renderConcepts() {
+      const query = searchInput.value.toLowerCase().trim();
+      
+      const filtered = concepts.filter(item => {
+        return item.term.toLowerCase().includes(query) ||
+               item.definition.toLowerCase().includes(query) ||
+               (item.lore && item.lore.toLowerCase().includes(query)) ||
+               (item.Source && item.Source.toLowerCase().includes(query));
+      });
+
+      if (filtered.length === 0) {
+        conceptsContainer.innerHTML = `
+          <div class="empty-state">
+            No obscure concepts match your inquiry in this realm.
+          </div>
+        `;
+        return;
+      }
+
+      conceptsContainer.innerHTML = filtered.map(item => `
+        <article class="concept-card">
+          <div class="card-header">
+            <h2 class="term-title">${escapeHTML(item.term)}</h2>
+            <div class="phonetic-speech">
+              ${item.phonetic ? `<span class="term-phonetic">${escapeHTML(item.phonetic)}</span>` : ''}
+              <button class="audio-play-btn" onclick="speakTerm('${escapeJS(item.term)}')" title="Listen to pronunciation">🔊</button>
+            </div>
+          </div>
+          <div class="definition-block">
+            ${item.partOfSpeech ? `<span class="part-of-speech">${escapeHTML(item.partOfSpeech)}</span>` : ''}
+            <p class="definition-text">${escapeHTML(item.definition)}</p>
+          </div>
+          ${item.lore ? `
+            <div class="lore-notes">
+              <span class="lore-label">Compendium Record & Historical Context</span>
+              <p>${escapeHTML(item.lore)}</p>
+            </div>
+          ` : ''}
+          ${item.Source ? `
+            <div class="source-block">
+              <span>Source: ${escapeHTML(item.Source)}</span>
+            </div>
+          ` : ''}
+          ${item.related && item.related.length > 0 ? `
+            <div class="related-block">
+              <span class="related-label">Related:</span>
+              ${item.related.map(rel => `<span class="related-tag">${escapeHTML(rel)}</span>`).join('')}
+            </div>
+          ` : ''}
+        </article>
+      `).join('');
+    }
+
+    // Speech Synthesis
+    function speakTerm(term) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(term);
+        utterance.rate = 0.85;
+        utterance.pitch = 0.9;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // Helper Escapes
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str).replace(/[&<>"']/g, match => {
+        const escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return escapeMap[match];
+      });
+    }
+
+    function escapeJS(str) {
+      if (!str) return '';
+      return String(str).replace(/'/g, "\\'");
+    }
+
+    // Search Listener
+    searchInput.addEventListener('input', renderConcepts);
+
+    // Web Audio Forest Wind Generator (Fully Offline)
+    let audioCtx = null;
+    let isAmbientPlaying = false;
+    let noiseNode = null;
+    let filterNode = null;
+    let gainNode = null;
+
+    function toggleAmbientSound() {
+      if (!isAmbientPlaying) {
+        startAmbient();
+      } else {
+        stopAmbient();
+      }
+    }
+
+    function startAmbient() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+
+        // Create pink/brown noise for mountain wind sound
+        const bufferSize = audioCtx.sampleRate * 2;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 3.5; // Gain adjustment
+        }
+
+        noiseNode = audioCtx.createBufferSource();
+        noiseNode.buffer = noiseBuffer;
+        noiseNode.loop = true;
+
+        // Lowpass filter to simulate wind through pines
+        filterNode = audioCtx.createBiquadFilter();
+        filterNode.type = 'lowpass';
+        filterNode.frequency.setValueAtTime(300, audioCtx.currentTime);
+
+        // LFO to modulate wind gusts
+        const lfo = audioCtx.createOscillator();
+        lfo.frequency.setValueAtTime(0.15, audioCtx.currentTime);
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.setValueAtTime(150, audioCtx.currentTime);
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(filterNode.frequency);
+
+        gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(0.05, audioCtx.currentTime);
+
+        noiseNode.connect(filterNode);
+        filterNode.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        noiseNode.start();
+        lfo.start();
+
+        isAmbientPlaying = true;
+        ambientBtn.classList.add('active');
+        ambientStatus.textContent = 'Pause Soundscape';
+      } catch (e) {
+        console.error('Web Audio API not supported or blocked:', e);
+      }
+    }
+
+    function stopAmbient() {
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+      isAmbientPlaying = false;
+      ambientBtn.classList.remove('active');
+      ambientStatus.textContent = 'Forest Soundscape';
+    }
+
+    ambientBtn.addEventListener('click', toggleAmbientSound);
+
+    // Initialization - Strictly render embedded dataset
+    renderConcepts();
+  </script>
+</body>
+</html>
